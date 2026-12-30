@@ -645,6 +645,11 @@ DWORD WINAPI d3d9_render_main(void)
                         g_ddraw.primary->pitch,
                         g_ddraw.primary->bpp);
 
+#ifdef TS_LOCALIZATION
+                    extern void ts_movie_upload(void*, int, int, int, int);
+                    ts_movie_upload(lock_rc.pBits, lock_rc.Pitch, g_ddraw.primary->width,
+                        g_ddraw.primary->height, g_ddraw.primary->bpp);
+#endif
                     IDirect3DTexture9_UnlockRect(g_d3d9.surface_tex[tex_index], 0);
                 }
             }

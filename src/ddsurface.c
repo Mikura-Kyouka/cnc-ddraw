@@ -1147,6 +1147,10 @@ HRESULT dds_SetPalette(IDirectDrawSurfaceImpl* This, IDirectDrawPaletteImpl* lpD
 
 HRESULT dds_Unlock(IDirectDrawSurfaceImpl* This, LPRECT lpRect)
 {
+#ifdef TS_CAMPAIGN
+    extern void ts_briefing_tick(void);
+    ts_briefing_tick();
+#endif
     /* Hack for Warcraft II BNE and Diablo */
     HWND hwnd = g_ddraw.ref && g_ddraw.bnet_active ? FindWindowEx(HWND_DESKTOP, NULL, "SDlgDialog", NULL) : NULL;
 
